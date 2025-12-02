@@ -42,6 +42,8 @@
 		]
 	},
 	"dependencies": {
+		"lorem-ipsum": "^2.0.8",
+		"uuid": "^13.0.0",
 		"vader-sentiment": "^1.1.3"
 	}
 }
