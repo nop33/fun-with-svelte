@@ -1,7 +1,8 @@
 import { v4 as uuidv4 } from 'uuid'
 import { loremIpsum } from 'lorem-ipsum'
+import type { Notification } from './notification'
 
-const generateNotifications = (length: number = 10) => {
+const generateNotifications = (length: number = 10): Notification[] => {
 	return Array.from({ length }, (_, index) => {
 		const date = new Date()
 		date.setDate(date.getDate() + index)
