@@ -1,45 +1,45 @@
 <script lang="ts">
-	import CounterButton from '$lib/features/counter/CounterButton.svelte';
-	import { onMount } from 'svelte';
+	import CounterButton from '$lib/features/counter/CounterButton.svelte'
+	import { onMount } from 'svelte'
 
-	let count = $state(0);
-	let paused = $state(false);
-	let frequency = $state(1000);
-	let interval: ReturnType<typeof setInterval>;
+	let count = $state(0)
+	let paused = $state(false)
+	let frequency = $state(1000)
+	let interval: ReturnType<typeof setInterval>
 
 	const createInterval = () => {
-		clearInterval(interval);
+		clearInterval(interval)
 
 		if (!paused) {
 			interval = setInterval(() => {
-				count += 1;
-			}, frequency);
+				count += 1
+			}, frequency)
 		}
-	};
+	}
 
 	const pause = () => {
-		clearInterval(interval);
-		paused = true;
-	};
+		clearInterval(interval)
+		paused = true
+	}
 
 	const resume = () => {
-		paused = false;
-		createInterval();
-	};
+		paused = false
+		createInterval()
+	}
 
 	const updateFrequency = (factor: number) => {
-		frequency *= factor;
-		createInterval();
-	};
+		frequency *= factor
+		createInterval()
+	}
 
 	const reset = () => {
-		count = 0;
-		createInterval();
-	};
+		count = 0
+		createInterval()
+	}
 
 	onMount(() => {
-		createInterval();
-	});
+		createInterval()
+	})
 </script>
 
 <h1 class="text-4xl font-bold">Count: {count}</h1>

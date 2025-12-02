@@ -1,9 +1,9 @@
 <script lang="ts">
-	import vaderSentiment from 'vader-sentiment';
+	import vaderSentiment from 'vader-sentiment'
 
-	let answer = $state('');
+	let answer = $state('')
 
-	const sentiment = $derived.by(() => vaderSentiment.SentimentIntensityAnalyzer.polarity_scores(answer));
+	const sentiment = $derived.by(() => vaderSentiment.SentimentIntensityAnalyzer.polarity_scores(answer))
 </script>
 
 <h1 class="text-4xl font-bold">How do you feel today?</h1>

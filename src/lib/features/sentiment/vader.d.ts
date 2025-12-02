@@ -1,1 +1,1 @@
-declare module 'vader-sentiment';
+declare module 'vader-sentiment'
